@@ -214,6 +214,12 @@ rail.addEventListener('keydown', event => {
   event.preventDefault();
   railLoop.step(event.key === 'ArrowDown' ? 1 : -1);
 });
+rail.addEventListener('wheel', event => {
+  const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+  if (Math.abs(delta) < 1) return;
+  event.preventDefault();
+  railLoop.step(Math.sign(delta));
+}, { passive: false });
 
 const featuredTeaser = document.querySelector('.featured-video-animation');
 const featuredToggle = document.querySelector('.featured-video-toggle');
@@ -316,14 +322,10 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
     loop.step(event.key === 'ArrowRight' ? 1 : -1);
   });
   track.addEventListener('wheel', event => {
-    // Leave native horizontal trackpad gestures to the scrollable track.
-    if (Math.abs(event.deltaY) < 1 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    const direction = Math.sign(event.deltaY);
-    const index = loop.getIndex();
-    const atOuterEdge = direction < 0 ? index === 0 : index === slides.length - 1;
-    if (!loop.isMoving() && atOuterEdge) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (Math.abs(delta) < 1) return;
     event.preventDefault();
-    loop.step(direction);
+    loop.step(Math.sign(delta));
   }, { passive: false });
 }
 
