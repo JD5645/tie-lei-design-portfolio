@@ -14,8 +14,8 @@ SOURCE_DIRECTORIES = [
     ROOT / "01-品牌设计",
     ROOT / "02-AIGC",
     ROOT / "03-主图、A+设计",
-    ROOT / "04-建模、渲染",
-    ROOT / "05-其他设计",
+    ROOT / "05-建模、渲染",
+    ROOT / "06-其他设计",
 ]
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
 Image.MAX_IMAGE_PIXELS = None

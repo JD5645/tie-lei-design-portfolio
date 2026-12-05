@@ -383,6 +383,7 @@ class PdfViewport {
       const figure = document.createElement('figure');
       figure.className = 'dialog-pdf-page';
       figure.dataset.page = String(index + 1);
+      if (page.width && page.height) figure.style.setProperty('--pdf-page-ratio', `${page.width}/${page.height}`);
       const image = document.createElement('img');
       image.alt = `${item.label} · 第 ${index + 1} 页`;
       image.draggable = false;
@@ -441,7 +442,9 @@ class PdfViewport {
         this.naturalWidth = loader.naturalWidth;
         this.naturalHeight = loader.naturalHeight;
         const pageRatio = `${loader.naturalWidth}/${loader.naturalHeight}`;
-        this.pageElements.forEach(pageElement => pageElement.style.setProperty('--pdf-page-ratio', pageRatio));
+        this.pageElements.forEach((pageElement, pageIndex) => {
+          if (!this.pages[pageIndex].width) pageElement.style.setProperty('--pdf-page-ratio', pageRatio);
+        });
         this.fit(this.viewport.scrollTop < 4);
       }
       if (index === 0) attachmentStage.dataset.loading = '';
@@ -816,6 +819,13 @@ for (const anchor of document.querySelectorAll('a[href]')) {
   let item;
   if (/\.(jpe?g|png|gif|webp|avif)$/.test(pathname)) {
     item = imageItem(anchor.href, labelFor(anchor), anchor.href, previewFor(anchor));
+  } else if (pathname.endsWith('.docx') && anchor.dataset.pagePreviews) {
+    const pages = anchor.dataset.pagePreviews.split(' ').map((size, index) => {
+      const [width, height] = size.split('x').map(Number);
+      const name = `page-${String(index + 1).padStart(2, '0')}.webp`;
+      return { url: `${anchor.dataset.pageDirectory}/${name}`, width, height };
+    });
+    item = { kind: 'pdf', url: pages[0].url, pages, label: labelFor(anchor), original: anchor.href };
   } else if (pathname.endsWith('.pdf')) {
     const preview = pdfPreviews[anchor.dataset.source];
     if (!preview) continue;
@@ -838,7 +848,7 @@ for (const anchor of document.querySelectorAll('a[href]')) {
     continue;
   } else if (/\.(mp4|webm)$/.test(pathname)) {
     const container = anchor.closest('figure,article');
-    const poster = container?.querySelector('video[poster]')?.poster || container?.querySelector('.featured-video-poster')?.src;
+    const poster = container?.querySelector('video[poster]')?.poster;
     item = {
       kind: 'video',
       url: viewerAssetUrl(anchor.href, '.preview.mp4'),

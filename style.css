@@ -101,7 +101,7 @@ html{scroll-padding-top:86px}
 [hidden]{display:none!important}
 .archive-toolbar{display:block;padding:31px 0 24px}
 .category-filter-row>span{display:block;font-size:12px;color:#c5c4bd;margin-bottom:12px}
-.category-filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.category-filters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
 .category-filters button{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;gap:20px;min-height:100px;padding:16px;background:#222620;border:1px solid #53594f;color:var(--paper);font-size:clamp(13px,1vw,17px);font-weight:800;line-height:1.35}
 .category-filters button span{font-size:12px;color:var(--orange)}
 .category-filters button:hover,.category-filters button.active{border-color:var(--orange);background:#303026}
@@ -247,17 +247,21 @@ html{scroll-padding-top:86px}
 .commerce-a-plus-note h4{font-size:clamp(24px,2.1vw,32px);line-height:1.2;letter-spacing:.025em;margin:6px 0 0}
 .commerce-a-plus-note p{font-size:14px;line-height:1.6;max-width:none;margin:0}
 
-/* Keep a still cover visible until the looping image is fully ready. */
 .featured-video-frame{position:relative;background:#111310;aspect-ratio:16/9;overflow:hidden}
-.featured-video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .2s ease}
-.featured-video-animation{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s ease}
-.featured-video-frame.image-ready .featured-video-animation{opacity:1}
-.featured-video-frame.image-ready .featured-video-poster{opacity:0}
+.featured-video-frame .featured-video-animation{display:block;width:100%;height:100%;object-fit:cover}
+.feature .feature-video-copy h3{font-size:clamp(39px,5.4vw,96px);width:auto;max-width:none}
 @media(max-width:760px){.feature-brand-aside{gap:17px;align-items:flex-start}.feature-brand-aside .brand-site{align-self:flex-start;font-size:14px}.feature-brand-aside p{align-self:flex-start}.commerce-a-plus-note{grid-template-columns:1fr;gap:9px}.commerce-a-plus-note h4{font-size:24px}.commerce-a-plus-note p{font-size:14px}}
 
 /* The images themselves carry the page; retain only actionable controls nearby. */
 .brand-reel-toolbar,.commerce-rail-head,.feature-render-foot,.feature-video figcaption,.asset-video figcaption{justify-content:flex-end}
 .asset-video figcaption{padding-top:7px}
+.asset-video figcaption{justify-content:space-between;gap:12px}
+.asset-video figcaption a{margin-left:auto}
+.brand-wall-gallery .asset-image{aspect-ratio:2.15;display:grid;place-items:center}
+.brand-wall-gallery .asset-image img{width:100%;height:100%;object-fit:contain}
+.brand-promo-series + .brand-promo-series{margin-top:28px}
+.brand-promo-series h4{margin:0 0 12px;font-size:14px;color:var(--paper)}
+@media(max-width:1100px){.category-filters button[data-category-filter="all"]{grid-column:1/-1;min-height:48px;justify-content:center}}
 
 /* Keep the four product renders together, independent of the portrait kitchen height. */
 .render-mosaic{grid-template-columns:minmax(0,.95fr) minmax(0,2fr);grid-template-areas:none;gap:18px;align-items:start}

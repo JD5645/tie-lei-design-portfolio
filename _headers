@@ -18,8 +18,11 @@
 /03-主图、A+设计/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
-/04-建模、渲染/*
+/04-视觉部-SOP/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
-/05-其他设计/*
+/05-建模、渲染/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+/06-其他设计/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

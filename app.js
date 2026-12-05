@@ -215,33 +215,31 @@ rail.addEventListener('keydown', event => {
   railLoop.step(event.key === 'ArrowDown' ? 1 : -1);
 });
 
-const animatedPreview = document.querySelector('.featured-video-animation');
-if (animatedPreview) {
-  const frame = animatedPreview.closest('.featured-video-frame');
-  const revealPreview = () => frame.classList.add('image-ready');
-  if (animatedPreview.complete && animatedPreview.naturalWidth) revealPreview();
-  else animatedPreview.addEventListener('load', revealPreview, { once: true });
-  animatedPreview.addEventListener('error', () => frame.classList.remove('image-ready'));
+const featuredTeaser = document.querySelector('.featured-video-animation');
+if (featuredTeaser && 'IntersectionObserver' in window) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let inView = false;
+  const updatePlayback = () => {
+    if (inView && !motion.matches && !featuredTeaser.ended) {
+      featuredTeaser.play().catch(() => {});
+    } else {
+      featuredTeaser.pause();
+    }
+  };
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .2;
+    updatePlayback();
+  }, { threshold: .2 }).observe(featuredTeaser);
+  motion.addEventListener('change', updatePlayback);
 }
 
 // Archive cards play the lightweight, fast-start copies. The original files
 // remain available from each card's link, while metadata warms only near the
 // viewport or on clear user intent.
-const inlineVideos = [...document.querySelectorAll('.asset-video')].map(card => {
-  const video = card.querySelector('video');
-  const source = video?.querySelector('source');
-  if (!video || !source || !card.dataset.source) return null;
-  source.src = new URL(`assets/viewer/${card.dataset.source}.preview.mp4`, document.baseURI).href;
-  video.preload = 'none';
-  video.load();
-  return video;
-}).filter(Boolean);
+const inlineVideos = [...document.querySelectorAll('.asset-video video')];
 
 const warmInlineVideo = video => {
-  if (video.dataset.metadataWarmed) return;
-  video.dataset.metadataWarmed = 'true';
-  video.preload = 'metadata';
-  video.load();
+  if (video.preload === 'none') video.preload = 'metadata';
 };
 
 if ('IntersectionObserver' in window) {

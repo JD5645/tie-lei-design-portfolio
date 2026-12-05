@@ -344,7 +344,7 @@ try {
 }
 
 const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
-const sourceDirectories = ['01-品牌设计', '02-AIGC', '03-主图、A+设计', '04-建模、渲染', '05-其他设计'];
+const sourceDirectories = ['01-品牌设计', '02-AIGC', '03-主图、A+设计', '05-建模、渲染', '06-其他设计'];
 const sourceImages = [];
 const sourceVideos = [];
 
