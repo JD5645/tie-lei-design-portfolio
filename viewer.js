@@ -602,8 +602,10 @@ function renderAttachment() {
     return;
   }
   if (item.kind === 'video') {
+    let videoShown = false;
     const showVideo = () => {
-      if (version !== renderVersion) return;
+      if (version !== renderVersion || videoShown) return;
+      videoShown = true;
       attachmentImage.hidden = true;
       attachmentVideo.hidden = false;
       attachmentStage.dataset.loading = '';
@@ -615,7 +617,7 @@ function renderAttachment() {
       attachmentImage.alt = `${item.label} 视频封面`;
       let posterReady = false;
       const fitPoster = () => {
-        if (posterReady || version !== renderVersion || !attachmentImage.naturalWidth) return;
+        if (posterReady || videoShown || version !== renderVersion || !attachmentImage.naturalWidth) return;
         posterReady = true;
         panZoom.use(attachmentImage, 'image');
       };
@@ -625,16 +627,21 @@ function renderAttachment() {
     } else {
       attachmentVideo.hidden = false;
     }
-    attachmentVideo.onloadedmetadata = () => {
-      showVideo();
-    };
+    attachmentVideo.onloadeddata = showVideo;
+    attachmentVideo.onplaying = showVideo;
     attachmentVideo.onerror = () => {
       if (version !== renderVersion) return;
       attachmentStage.dataset.loading = '';
       if (!item.poster) attachmentStage.dataset.error = '视频无法加载';
     };
+    attachmentVideo.muted = false;
     attachmentVideo.src = item.url;
-    attachmentVideo.load();
+    attachmentVideo.play().catch(error => {
+      if (error.name !== 'NotAllowedError' || version !== renderVersion || !attachmentDialog.open
+          || attachmentDialog.classList.contains('is-closing')) return;
+      attachmentVideo.muted = true;
+      attachmentVideo.play().catch(() => {});
+    });
     return;
   }
 
@@ -691,6 +698,7 @@ function stepAttachment(delta) {
 
 function closeAttachment() {
   if (!attachmentDialog.open || closingTimer) return;
+  attachmentVideo.pause();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.input === 'keyboard') {
     attachmentDialog.close();
     return;
@@ -759,7 +767,8 @@ document.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') { event.preventDefault(); stepAttachment(1); }
 });
 
-const allImageButtons = [...document.querySelectorAll('.asset-image[data-full]')];
+const allImageButtons = [...document.querySelectorAll('.asset-image[data-full]')]
+  .filter(button => !button.closest('[inert]'));
 const imageItem = (url, label, original = url, preview = '') => ({
   kind: 'image',
   url: viewerAssetUrl(url, '.webp'),
@@ -782,7 +791,9 @@ for (const button of allImageButtons) {
       openAttachments(items, Number(button.dataset.dialogIndex));
       return;
     }
-    const buttons = allImageButtons.filter(candidate => !candidate.closest('[hidden]'));
+    const group = button.closest('[data-image-group]');
+    const buttons = allImageButtons.filter(candidate => !candidate.closest('[hidden]')
+      && candidate.closest('[data-image-group]') === group);
     openAttachments(buttons.map(candidate => imageItem(
       candidate.dataset.full,
       candidate.dataset.label,

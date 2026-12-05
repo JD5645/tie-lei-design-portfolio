@@ -216,28 +216,64 @@ rail.addEventListener('keydown', event => {
 });
 
 const featuredTeaser = document.querySelector('.featured-video-animation');
-if (featuredTeaser && 'IntersectionObserver' in window) {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let inView = false;
-  const updatePlayback = () => {
-    if (inView && !motion.matches && !featuredTeaser.ended) {
-      featuredTeaser.play().catch(() => {});
-    } else {
-      featuredTeaser.pause();
+const featuredToggle = document.querySelector('.featured-video-toggle');
+const inlineVideos = [...document.querySelectorAll('.asset-video video')];
+const previewVideos = featuredTeaser ? [featuredTeaser, ...inlineVideos] : inlineVideos;
+const videoDialog = document.getElementById('image-dialog');
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const previewState = new Map(previewVideos.map(video => [video, {
+  visible: false, pausedByUser: false, pausedByPage: false,
+}]));
+
+function syncPreviewPlayback(video) {
+  const state = previewState.get(video);
+  const canPlay = state.visible && !document.hidden && !videoDialog?.open;
+  if (!canPlay || motionPreference.matches) {
+    if (!video.paused) {
+      state.pausedByPage = true;
+      video.pause();
     }
-  };
-  new IntersectionObserver(([entry]) => {
-    inView = entry.intersectionRatio >= .2;
-    updatePlayback();
-  }, { threshold: .2 }).observe(featuredTeaser);
-  motion.addEventListener('change', updatePlayback);
+  } else if (video.paused && !state.pausedByUser && !video.ended) {
+    video.play().catch(() => {});
+  }
 }
 
-// Archive cards play the lightweight, fast-start copies. The original files
-// remain available from each card's link, while metadata warms only near the
-// viewport or on clear user intent.
-const inlineVideos = [...document.querySelectorAll('.asset-video video')];
+for (const [video, state] of previewState) {
+  video.addEventListener('play', () => { state.pausedByUser = false; });
+  video.addEventListener('pause', () => {
+    if (!state.pausedByPage && !video.ended) state.pausedByUser = true;
+    state.pausedByPage = false;
+  });
+}
 
+if ('IntersectionObserver' in window) {
+  const visibilityThreshold = .35;
+  const playbackObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      previewState.get(video).visible = entry.intersectionRatio >= visibilityThreshold;
+      syncPreviewPlayback(video);
+    }
+  }, { threshold: visibilityThreshold });
+  previewVideos.forEach(video => playbackObserver.observe(video));
+}
+const syncVideoPreviews = () => previewVideos.forEach(syncPreviewPlayback);
+motionPreference.addEventListener('change', syncVideoPreviews);
+document.addEventListener('visibilitychange', syncVideoPreviews);
+if (videoDialog) new MutationObserver(syncVideoPreviews).observe(videoDialog, { attributeFilter: ['open'] });
+
+if (featuredTeaser && featuredToggle) {
+  const syncLabel = () => { featuredToggle.textContent = featuredTeaser.paused ? '播放预览' : '暂停预览'; };
+  featuredTeaser.addEventListener('play', syncLabel);
+  featuredTeaser.addEventListener('pause', syncLabel);
+  featuredToggle.addEventListener('click', () => {
+    if (featuredTeaser.paused) featuredTeaser.play().catch(() => {});
+    else featuredTeaser.pause();
+  });
+  featuredToggle.hidden = false;
+}
+
+// Warm only the lightweight archive files as their cards approach the viewport.
 const warmInlineVideo = video => {
   if (video.preload === 'none') video.preload = 'metadata';
 };

@@ -279,6 +279,26 @@ html{scroll-padding-top:86px}
 @media(max-width:900px){.render-mosaic{grid-template-columns:1fr}.render-mosaic-secondary{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media(max-width:560px){.render-mosaic-secondary{grid-template-columns:1fr}.feature-brand-aside{justify-self:start;transform:none;margin-top:12px}}
 
+/* Keep the two new brand projects inside the selected brand feature. */
+.brand-feature-work{border-top:1px solid #60645a;margin-top:72px;padding-top:24px;min-width:0}
+.brand-feature-work-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.brand-feature-work-head h4{font-size:clamp(28px,3.1vw,45px);line-height:1.2;margin:8px 0 0}
+.brand-feature-work-head>span{font-size:12px;color:#adb0a5;text-align:right}
+.feature-brand .brand-feature-work .asset-gallery{gap:18px}
+.feature-brand .brand-feature-work .asset-card figcaption{font-size:12px}
+.carousel-brand-promo .portfolio-carousel-track{--slide-size:min(56%,480px)}
+.carousel-brand-promo .portfolio-slide{min-width:0;margin-top:0}
+.carousel-brand-promo .portfolio-slide img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#242620}
+.promo-slide-type{display:block;color:#d0d1c8;font-size:12px;font-weight:700;margin-bottom:10px}
+.feature-video figcaption .featured-video-toggle{border:0;background:none;color:#b8b8af;padding:0;font:inherit;cursor:pointer}
+.feature-video figcaption .featured-video-toggle:hover,.feature-video figcaption .featured-video-toggle:focus-visible{color:var(--orange)}
+@media(max-width:760px){
+  .brand-feature-work{margin-top:54px;padding-top:18px}
+  .brand-feature-work-head{align-items:start;flex-direction:column;gap:8px;margin-bottom:18px}
+  .brand-feature-work-head>span{text-align:left}
+  .carousel-brand-promo .portfolio-carousel-track{--slide-size:84%}
+}
+
 /* Let the scrollable product artwork meet the rail edges without a card frame. */
 .commerce-rail{padding-right:0;scrollbar-width:none}
 .commerce-rail::-webkit-scrollbar{display:none}

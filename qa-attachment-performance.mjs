@@ -143,12 +143,12 @@ try {
   const inlineVideoState = await evaluate(`(()=>[...document.querySelectorAll('.asset-video')].map(card=>{
     const video=card.querySelector('video');
     const source=card.querySelector('source');
-    const original=card.querySelector('a[href$=".mp4"]');
+    const original=card.querySelector('figcaption a[href*=".mp4"]');
     return {source:source?.src || '',original:original?.href || '',preload:video?.preload || ''};
   }))()`);
   assert.equal(inlineVideoState.length, 3, 'the archive should expose all three inline videos');
   for (const video of inlineVideoState) {
-    assert.match(video.source, /\/assets\/viewer\/.+\.preview\.mp4$/, 'inline videos should use the lightweight preview copy');
+    assert.match(video.source, /\/assets\/viewer\/.+\.preview\.mp4(?:\?.*)?$/, 'inline videos should use the lightweight preview copy');
     assert.doesNotMatch(video.original, /\/assets\/viewer\//, 'inline video original links should still point to source files');
     assert.equal(video.preload, 'none', 'offscreen inline videos should not preload before approaching the viewport');
   }
@@ -156,7 +156,7 @@ try {
   await sleep(250);
   const nearViewportVideo = await evaluate(`(()=>{const video=document.querySelector('.asset-video video');return {preload:video.preload,readyState:video.readyState,currentSrc:video.currentSrc}})()`);
   assert.equal(nearViewportVideo.preload, 'metadata', 'an inline video near the viewport should warm its metadata before play');
-  assert.match(nearViewportVideo.currentSrc, /\/assets\/viewer\/.+\.preview\.mp4$/, 'near-viewport metadata should come from the lightweight preview');
+  assert.match(nearViewportVideo.currentSrc, /\/assets\/viewer\/.+\.preview\.mp4(?:\?.*)?$/, 'near-viewport metadata should come from the lightweight preview');
   const originalInlineVideoRequests = networkRequests.filter(url => {
     const pathname = decodeURIComponent(new URL(url).pathname);
     return pathname.includes('/02-AIGC/04-AI视频/') && pathname.endsWith('.mp4') && !pathname.includes('/assets/viewer/');
@@ -171,7 +171,7 @@ try {
       original:document.getElementById('dialog-original').href,
     };
   })()`);
-  assert.match(videoState.src, /\/assets\/viewer\/.+\.preview\.mp4$/, 'video viewer should use the lightweight fast-start copy');
+  assert.match(videoState.src, /\/assets\/viewer\/.+\.preview\.mp4(?:\?.*)?$/, 'video viewer should use the lightweight fast-start copy');
   assert.doesNotMatch(videoState.original, /\/assets\/viewer\//, 'Open original should still link to the source video');
 
   await evaluate(`document.getElementById('image-dialog').close()`);

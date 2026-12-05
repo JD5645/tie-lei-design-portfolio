@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/assets/viewer/02-AIGC/04-AI*"],
+  "exclude": []
+}
