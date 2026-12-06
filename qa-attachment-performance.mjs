@@ -184,7 +184,8 @@ try {
     anchor.scrollIntoView({block:'center'});
   })()`);
   await sleep(500);
-  const sheetUrlRequestsBeforeClick = networkRequests.filter(url => url.includes('/assets/sheets/f13e24ee82f8f7fb.html'));
+  const firstSheetUrl = await evaluate(`document.querySelector('a[href*="assets/sheets/"]').href`);
+  const sheetUrlRequestsBeforeClick = networkRequests.filter(url => new URL(url).pathname === new URL(firstSheetUrl).pathname);
   const allSheetRequestsBeforeClick = networkRequests.filter(url => /\/assets\/sheets\/[^/]+\.html(?:\?|$)/.test(url));
   assert.equal(
     sheetUrlRequestsBeforeClick.length,
@@ -212,6 +213,7 @@ try {
     const fallbackFragmentUrl=new URL('#sheet-2',frame.contentDocument.baseURI).href;
     frame.contentDocument.documentElement.style.scrollBehavior='auto';
     const navigationTarget=frame.contentDocument.querySelector('#sheet-2');
+    const expectedNavigationHeading=navigationTarget.querySelector('h2')?.textContent || '';
     const navigatedTargetTopBefore=navigationTarget.getBoundingClientRect().top;
     const navigationScrollBefore=frame.contentWindow.scrollY;
     frame.contentDocument.querySelector('.sheet-nav a[href="#sheet-2"]').click();
@@ -239,7 +241,7 @@ try {
       titleBeforeNavigation,titleAfterNavigation,
       locationBeforeNavigation,locationAfterNavigation,
       runtimeReady,fallbackFragmentUrl,
-      navigatedHeading,navigatedTargetTopBefore,navigatedTargetTop,
+      expectedNavigationHeading,navigatedHeading,navigatedTargetTopBefore,navigatedTargetTop,
       navigationScrollBefore,navigationScrollAfter,
     };
   })()`);
@@ -265,14 +267,14 @@ try {
     sheetZoomRange.locationBeforeNavigation,
     'worksheet fragment navigation should stay inside the cached srcdoc',
   );
-  assert.equal(sheetZoomRange.navigatedHeading, '01_白膜结构稿', 'worksheet navigation should retain the selected sheet content');
+  assert.equal(sheetZoomRange.navigatedHeading, sheetZoomRange.expectedNavigationHeading, 'worksheet navigation should retain the selected sheet content');
   assert.ok(
     sheetZoomRange.navigationScrollAfter > sheetZoomRange.navigationScrollBefore
       && sheetZoomRange.navigatedTargetTop < sheetZoomRange.navigatedTargetTopBefore,
     'worksheet navigation should scroll toward the selected sheet',
   );
   assert.match(sheetZoomRange.baseHref, /\/assets\/sheets\/[^/#?]+\.html(?:\?.*)?$/, 'spreadsheet srcdoc should use its own document URL as the navigation base');
-  const sheetUrlRequestsAfterClick = networkRequests.filter(url => url.includes('/assets/sheets/f13e24ee82f8f7fb.html'));
+  const sheetUrlRequestsAfterClick = networkRequests.filter(url => new URL(url).pathname === new URL(firstSheetUrl).pathname);
   assert.equal(sheetUrlRequestsAfterClick.length, 1, 'clicking a prefetched spreadsheet should not request its HTML twice');
   assert.equal(sheetZoomRange.minimum, '10%', 'sheet attachments should stop shrinking at 10%');
   assert.equal(sheetZoomRange.maximum, '200%', 'sheet attachments should stop enlarging at 200%');
