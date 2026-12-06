@@ -8,6 +8,7 @@
 
 - `01-品牌设计` 至 `06-其他设计`：六类共展示 144 件作品，含图片、视频、PDF、Word 和 Excel。视觉部 SOP 按流程分为五组，共 19 份文件。
 - `assets`：网页缩略图、轻量视频及封面、PDF 与 Word 的逐页预览图、表格 HTML 预览。
+- 精选 AIGC 现展示《古寺银杏古典舞蹈》的 5 秒静音循环片段；点“播放完整视频”可在站内预览对应的 30 秒完整作品。
 - `style.css`、`app.js`、`viewer.js`：改进版样式和交互；`assets/sheet-viewer.js`：表格预览的缩放与拖拽；`original-style.css`、`original-app.js`：原版样式和交互。
 - `qa`：桌面与手机视图截图，以及交互检查结果。
 
