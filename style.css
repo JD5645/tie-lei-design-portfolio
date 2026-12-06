@@ -264,9 +264,9 @@ html{scroll-padding-top:86px}
 @media(max-width:1100px){.category-filters button[data-category-filter="all"]{grid-column:1/-1;min-height:48px;justify-content:center}}
 
 /* Keep the four product renders together, independent of the portrait kitchen height. */
-.render-mosaic{grid-template-columns:minmax(0,.95fr) minmax(0,2fr);grid-template-areas:none;gap:18px;align-items:start}
+.render-mosaic{grid-template-columns:minmax(0,.95fr) minmax(0,2fr);grid-template-areas:none;gap:18px;align-items:stretch}
 .render-tile-kitchen{grid-area:auto}
-.render-mosaic-secondary{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:start}
+.render-mosaic-secondary{min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-content:space-between}
 .render-mosaic-secondary .render-tile{grid-area:auto}
 .render-mosaic-secondary:not(:has(.render-tile:not([hidden]))){display:none}
 .render-mosaic:has(>.render-tile-kitchen[hidden]),.render-mosaic:has(>.render-mosaic-secondary:not(:has(.render-tile:not([hidden])))){grid-template-columns:1fr}
