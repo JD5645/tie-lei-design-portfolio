@@ -10,8 +10,9 @@ const directories = [
   '02-AIGC',
   '03-主图、A+设计',
   '04-视觉部-SOP',
-  '05-建模、渲染',
-  '06-其他设计',
+  '05-职场荣誉',
+  '06-建模、渲染',
+  '07-其他设计',
 ];
 const files = ['index.html', 'style.css', 'app.js', 'viewer.js', '_headers', '_routes.json', '_worker.js'];
 
