@@ -35,6 +35,40 @@ document.addEventListener('keydown', event => {
   }
 });
 
+const copyEmailButton = document.getElementById('copy-email');
+const emailCopyStatus = document.getElementById('email-copy-status');
+let emailStatusTimer;
+copyEmailButton.addEventListener('click', async () => {
+  const address = copyEmailButton.textContent.trim();
+  let copied = false;
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(address);
+      copied = true;
+    } catch {}
+  }
+  if (!copied) {
+    const field = document.createElement('textarea');
+    field.value = address;
+    field.readOnly = true;
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.append(field);
+    field.select();
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    } finally {
+      field.remove();
+    }
+    copyEmailButton.focus({ preventScroll: true });
+  }
+  emailCopyStatus.textContent = copied ? '邮箱已复制' : '复制失败，请手动复制邮箱';
+  clearTimeout(emailStatusTimer);
+  emailStatusTimer = setTimeout(() => { emailCopyStatus.textContent = '点击复制邮箱'; }, 2500);
+});
+
 const searchInput = document.getElementById('asset-search');
 const filters = [...document.querySelectorAll('[data-filter]')];
 const categoryFilters = [...document.querySelectorAll('[data-category-filter]')];
