@@ -151,6 +151,9 @@ for (const button of filters) {
 }
 for (const link of document.querySelectorAll('a[href^="#chapter-"]')) {
   link.addEventListener('click', () => {
+    if (link.hash === '#chapter-02-prompts') {
+      for (const group of document.querySelectorAll('#chapter-02-prompts > details')) group.open = true;
+    }
     if (activeFilter === 'all' && activeCategory === 'all' && !searchInput.value) return;
     searchInput.value = '';
     activeFilter = 'all';
