@@ -1,0 +1,739 @@
+/* ==========================================================================
+   V2 Visual Optimization Layer — Tie Lei Design Portfolio
+   Preserves original dark-editorial + burnt-orange aesthetic while upgrading
+   hierarchy, evidence/metrics, methodology, readability, and responsiveness.
+   ========================================================================== */
+
+:root {
+  --ink: #111311;
+  --ink-surface: #181b18;
+  --ink-card: #1f231e;
+  --line-soft: #2e322c;
+  --text-body: #d8d7d0;
+  --text-sub: #b3b5ad;
+  --orange: #ef653a;
+  --orange-soft: rgba(239, 101, 58, 0.14);
+}
+
+/* 1. Anchor jump clearance so fixed header never clips chapter badges */
+html { scroll-padding-top: 102px; }
+section, article, footer { scroll-margin-top: 102px; }
+@media (max-width: 760px) {
+  html { scroll-padding-top: 80px; }
+  section, article, footer { scroll-margin-top: 80px; }
+}
+
+/* 2. Header: prevent tablet collision + refine nav rhythm */
+@media (max-width: 1120px) {
+  .site-header { grid-template-columns: auto 1fr; }
+  .site-label { display: none; }
+}
+.site-header nav a.is-current { color: var(--orange); }
+.v2-version-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+  letter-spacing: .04em;
+  margin-left: 14px;
+  vertical-align: middle;
+}
+.v2-version-pill:hover { border-color: var(--orange); color: var(--orange); }
+@media (max-width: 760px) {
+  .v2-version-pill { display: none; }
+  .mobile-menu-toggle {
+    border: 1px solid #484c45;
+    border-radius: 6px;
+    width: auto;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+/* 3. Readability & typographic polish */
+body { color: var(--paper); }
+.hero-deck,
+.section-intro p,
+.feature p,
+.archive-intro p,
+.chapter-heading p,
+.about p {
+  color: var(--text-body);
+  line-height: 1.82;
+}
+.feature-commerce p,
+.feature-commerce .commerce-a-plus-note p {
+  color: #2f312c;
+}
+.eyebrow, .feature-type {
+  font-size: 13px;
+  letter-spacing: .12em;
+}
+.about h2, .archive-intro h2, .feature h3 { text-wrap: balance; }
+@media (min-width: 761px) {
+  .about h2 { font-size: clamp(46px, 5vw, 82px); white-space: nowrap; }
+  .footer h2 { font-size: clamp(44px, 5.1vw, 80px); white-space: nowrap; }
+}
+
+/* 4. Hero: Evidence-first layout (Metrics + Dual CTA + 5-Angle AI Switcher) */
+.hero {
+  padding-top: 26px;
+  padding-bottom: 36px;
+  align-items: stretch;
+}
+.hero-copy {
+  padding: 12px 44px 4px 0;
+  justify-content: space-between;
+}
+.hero h1 {
+  font-size: clamp(58px, 6.4vw, 98px);
+  line-height: 1.12;
+  margin: 22px 0 0;
+}
+.hero-deck {
+  font-size: 17px;
+  max-width: 31em;
+  margin: 22px 0 0;
+}
+
+/* Hero Metrics Strip */
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.hero-metric {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.hero-metric strong {
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--orange);
+  font-variant-numeric: tabular-nums;
+}
+.hero-metric span {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-sub);
+}
+
+/* Hero Dual CTA */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: .03em;
+  border: 1px solid var(--orange);
+}
+.hero-btn-primary:hover { background: #ff794e; border-color: #ff794e; color: var(--ink); }
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 800;
+  border: 1px solid #595d54;
+}
+.hero-btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+/* Hero Right-Hand Interactive 5-Angle Consistency Showcase */
+.hero-art {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hero-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+.hero-stage {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  background: var(--ink-card);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+.hero-stage-badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: rgba(17, 19, 17, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--paper);
+  pointer-events: none;
+}
+.hero-stage-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: inline-block;
+}
+.hero-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero-open img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity .22s ease;
+}
+.hero-angles {
+  min-width: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  height: 100%;
+}
+.hero-angle-btn {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--line-soft);
+  background: var(--ink-card);
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+@media (max-width: 1100px) {
+  .hero-showcase {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .hero-angles {
+    grid-template-rows: none;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .hero-angle-btn {
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+}
+.hero-angle-btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .62;
+  transition: opacity .18s ease, transform .2s ease;
+}
+.hero-angle-btn span {
+  position: absolute;
+  left: 5px;
+  bottom: 4px;
+  padding: 2px 5px;
+  background: rgba(17, 19, 17, .82);
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.hero-angle-btn:hover img,
+.hero-angle-btn.is-active img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+.hero-angle-btn.is-active {
+  border-color: var(--orange);
+  box-shadow: inset 0 0 0 1px var(--orange);
+}
+.hero-angle-btn.is-active span {
+  background: var(--orange);
+  color: var(--ink);
+}
+.hero-angle-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+.hero-angle-note strong { color: var(--paper); font-weight: 800; }
+
+/* 5. Work Index: uniform 10:7 cover thumbnails + cleaner hover */
+.quick-list a {
+  transition: background-color .18s ease, padding-left .18s ease;
+  padding-inline: 10px 22px;
+}
+.quick-list a:hover {
+  background: #1d211c;
+  padding-left: 16px;
+}
+.quick-list img {
+  width: 120px;
+  height: 84px;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  border: 1px solid var(--line-soft);
+  background: var(--ink-card);
+  transition: transform .22s ease, border-color .2s ease;
+}
+.quick-list a:hover img {
+  transform: scale(1.04);
+  border-color: var(--orange);
+}
+
+/* 6. Case Study Meta Bar inside Selected Works */
+.case-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  padding: 14px 18px;
+  margin: 0 0 28px;
+  background: rgba(255, 255, 255, 0.035);
+  border-left: 3px solid var(--orange);
+  font-size: 13px;
+}
+.case-meta-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.case-meta-item span {
+  color: var(--text-sub);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.case-meta-item strong {
+  color: var(--paper);
+  font-weight: 700;
+}
+.feature-commerce .case-meta-strip {
+  background: rgba(17, 19, 17, 0.055);
+  border-left-color: #bb492b;
+}
+.feature-commerce .case-meta-item span { color: #6b4337; }
+.feature-commerce .case-meta-item strong { color: var(--ink); }
+
+/* 7. NEW Methodology Section (#methodology) — proves "让视觉成为系统" */
+.methodology {
+  padding: 96px 0 104px;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, #141714 0%, #111311 100%);
+}
+.methodology-head {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 24px 56px;
+  align-items: end;
+  margin-bottom: 52px;
+}
+.methodology-head .eyebrow { grid-column: 1 / -1; }
+.methodology-head h2 {
+  font-size: clamp(46px, 5.4vw, 80px);
+  line-height: 1.14;
+  letter-spacing: .02em;
+  font-weight: 900;
+  text-wrap: balance;
+}
+.methodology-head p {
+  font-size: 16px;
+  line-height: 1.82;
+  color: var(--text-body);
+  max-width: 440px;
+  justify-self: end;
+}
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+.pipeline-step {
+  position: relative;
+  background: var(--ink-card);
+  border: 1px solid var(--line-soft);
+  border-top: 2px solid var(--orange);
+  padding: 22px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pipeline-num {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--orange);
+  letter-spacing: .1em;
+}
+.pipeline-step h3 {
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 900;
+}
+.pipeline-step p {
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--text-body);
+}
+.pipeline-tag {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-sub);
+}
+.methodology-assets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.method-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 24px;
+  background: #1b1f1a;
+  border: 1px solid var(--line-soft);
+}
+.method-entry:hover {
+  border-color: var(--orange);
+  background: #232822;
+}
+.method-entry strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.method-entry span {
+  display: block;
+  font-size: 13px;
+  color: var(--text-sub);
+  line-height: 1.55;
+}
+.method-entry-cta {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* 8. About Section: Scannable highlights + Skills + Relocated Honors Milestone */
+.about {
+  padding: 100px 0 110px;
+  align-items: start;
+}
+.about-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.about-identity-note {
+  font-size: 13px;
+  color: var(--text-sub);
+  border-left: 2px solid var(--orange);
+  padding-left: 12px;
+  line-height: 1.65;
+  max-width: 30em;
+}
+.about-right {
+  justify-self: end;
+  max-width: 580px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.about-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.about-bullets li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 16px;
+  line-height: 1.78;
+  color: var(--text-body);
+}
+.about-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  background: var(--orange);
+}
+.about-bullets strong { color: var(--paper); }
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skill-tags span {
+  padding: 6px 12px;
+  background: var(--ink-card);
+  border: 1px solid var(--line-soft);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--paper);
+}
+.about-milestone {
+  padding: 20px;
+  background: var(--ink-card);
+  border: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+.about-milestone-label {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--orange);
+  letter-spacing: .08em;
+  display: block;
+  margin-bottom: 6px;
+}
+.about-milestone strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.about-milestone p {
+  font-size: 13px;
+  color: var(--text-sub);
+  margin: 0;
+  line-height: 1.6;
+}
+.about-milestone-thumbs {
+  display: flex;
+  gap: 8px;
+}
+.about-milestone-thumbs .asset-image {
+  width: 68px;
+  height: 88px;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+}
+.about-milestone-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-milestone-thumbs .asset-image:hover { border-color: var(--orange); opacity: 1; }
+
+/* 9. Contact Section: Multi-channel footer preserving burnt-orange impact */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 44px;
+  align-items: end;
+}
+.contact-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(17, 19, 17, 0.12);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+.contact-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: inline-block;
+}
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.contact-card {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 168px;
+}
+.contact-card small {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  color: var(--orange);
+}
+.contact-card strong { font-size: 18px; line-height: 1.3; }
+.contact-card p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-sub);
+  margin: 2px 0 auto;
+}
+.contact-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.contact-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 900;
+}
+.contact-btn-primary:hover { background: #ff794e; color: var(--ink); }
+.contact-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border: 1px solid #4e534a;
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 800;
+}
+.contact-btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+.contact-card-wechat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+.contact-wechat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+}
+.contact-qr-btn {
+  width: 112px;
+  height: 112px;
+  padding: 5px;
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  flex: none;
+}
+.contact-qr-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.contact-qr-btn:hover {
+  border-color: var(--orange);
+  opacity: 1;
+  transform: scale(1.03);
+}
+.contact-card-note {
+  display: inline-block;
+  margin-top: auto;
+  font-size: 11px;
+  color: var(--orange);
+  font-weight: 800;
+}
+
+/* 10. Image skeleton shimmer (prevents blank dark voids on fast scrolls) */
+.asset-image {
+  background: #1f221d;
+}
+.asset-image img {
+  transition: opacity .26s ease, transform 160ms var(--ease-out);
+}
+.asset-image.is-pending {
+  background: linear-gradient(90deg, #1d201b 25%, #272b24 50%, #1d201b 75%);
+  background-size: 200% 100%;
+  animation: v2-shimmer 1.3s ease-in-out infinite;
+}
+@keyframes v2-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 11. Light-card backing for white-background A+ graphics inside dark archive */
+#chapter-03 .asset-card .asset-image {
+  background: #e9e7df;
+  padding: 8px;
+}
+
+/* 12. Tablet & Mobile responsive refinements */
+@media (max-width: 1100px) {
+  .quick-list img { width: 88px; height: 64px; }
+  .pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .methodology-head { grid-template-columns: 1fr; }
+  .methodology-head p { justify-self: start; }
+  .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about { grid-template-columns: 1fr; gap: 32px; }
+  .about-right { justify-self: start; max-width: none; }
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hero { padding-top: 14px; padding-bottom: 24px; gap: 18px; }
+  .hero h1 { font-size: clamp(42px, 11.2vw, 62px); margin-top: 12px; }
+  .hero-deck { font-size: 15px; margin-top: 14px; }
+  .hero-metrics { margin-top: 18px; padding: 14px 0; gap: 12px; }
+  .hero-metric strong { font-size: 24px; }
+  .hero-actions { margin-top: 18px; gap: 10px; }
+  .hero-btn-primary, .hero-btn-secondary { padding: 12px 16px; font-size: 13px; }
+  .hero-meta { display: none; }
+  .hero-angles { gap: 6px; }
+  .quick-list img { width: 76px; height: 56px; }
+  .quick-list a { padding-inline: 4px 8px; }
+  .pipeline-grid { grid-template-columns: 1fr; }
+  .methodology { padding: 64px 0 70px; }
+  .methodology-assets { grid-template-columns: 1fr; }
+  .method-entry { flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
+  .about-milestone { grid-template-columns: 1fr; }
+  .contact-cards { grid-template-columns: 1fr; }
+  .case-meta-strip { padding: 12px 14px; gap: 8px 16px; }
+}

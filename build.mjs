@@ -14,7 +14,7 @@ const directories = [
   '06-建模、渲染',
   '07-其他设计',
 ];
-const files = ['index.html', 'style.css', 'app.js', 'viewer.js', '_headers', '_routes.json', '_worker.js'];
+const files = ['index.html', 'style.css', 'v2.css', 'app.js', 'viewer.js', 'v2.js', 'resume.pdf', '_headers', '_routes.json', '_worker.js'];
 
 const hiddenWork = [
   '02-AIGC/01-AI场景渲染/04-场景搭配',
